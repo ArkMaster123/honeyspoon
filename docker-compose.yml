@@ -1,0 +1,38 @@
+# Two boxes. The builder (the AI) is on a network with no internet. The foreman is its only neighbour.
+services:
+  foreman:
+    image: node:22-alpine
+    command: node /app/foreman.mjs
+    env_file: .env
+    environment: { DATA: /data/log, KEEP: /data/keep }
+    volumes: ["./foreman.mjs:/app/foreman.mjs:ro", "./serve.mjs:/app/serve.mjs:ro", "./package.json:/app/package.json:ro", "./page:/app/page:ro", "island:/data"]
+    entrypoint: ["sh", "-c", "mkdir -p /data/log /data/keep && exec \"$$@\"", "--"]
+    ports: ["127.0.0.1:8090:8090"]
+    networks: { room: { aliases: [foreman] }, door: {} }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    restart: unless-stopped
+  builder:
+    image: nousresearch/hermes-agent:v1.1.2
+    user: "10000:10000"
+    entrypoint: ["sh", "-c", "mkdir -p /home/h/.hermes && cp /guide/config.yaml /guide/SOUL.md /home/h/.hermes/ && exec python3 /guide/loop.py"]
+    environment: { HOME: /home/h, HERMES_HOME: /home/h/.hermes, HERMES_WRITE_SAFE_ROOT: /, TERM: dumb, PYTHONDONTWRITEBYTECODE: "1" }
+    working_dir: /work
+    volumes: ["./box:/guide:ro", "./box/island:/usr/local/bin/island:ro"]
+    tmpfs: ["/tmp:size=64m,mode=1777", "/work:size=100m,uid=10000,gid=10000", "/home/h:size=300m,uid=10000,gid=10000"]
+    networks: [room]
+    depends_on: [foreman]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    cpus: 1.5
+    pids_limit: 200
+    restart: unless-stopped
+networks:
+  room: { internal: true }
+  door: {}
+volumes:
+  island: {}

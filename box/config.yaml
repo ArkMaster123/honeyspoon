@@ -1,0 +1,20 @@
+model:
+  default: island-brain
+  provider: custom:island
+  base_url: http://foreman:8080/v1
+  api_mode: chat_completions
+custom_providers:
+- name: island
+  base_url: http://foreman:8080/v1
+  api_key: not-a-key
+  api_mode: chat_completions
+agent:
+  max_turns: 75
+  reasoning_effort: medium
+  environment_probe: false
+terminal:
+  backend: local
+  cwd: /work
+  timeout: 120
+approvals:
+  mode: "off"

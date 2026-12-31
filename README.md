@@ -1,0 +1,93 @@
+# Honeyspoon
+
+I gave an AI an empty ocean and never told it what to build. By morning there was an island where the sun is asleep on the beach in a nightcap, and nobody will wake it up.
+
+![Honeyspoon, seen from above](docs/honeyspoon.png)
+
+This repo has everything you need to watch it get built again, or to grow your own.
+
+## Watch Honeyspoon (1 minute, free)
+
+You need [Node 20+](https://nodejs.org). No key, no Docker.
+
+```bash
+git clone https://github.com/ArkMaster123/honeyspoon
+cd honeyspoon
+node serve.mjs
+```
+
+Open http://localhost:8090 and press **Play from the start**. Tap the things on the island, they talk.
+
+## Grow your own
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/) and a model key.
+
+```bash
+cp .env.example .env      # put your key in here
+docker compose up -d
+```
+
+Open http://localhost:8090. The sea is empty at first. The AI reads its guide, has an idea, and starts building. Go to bed.
+
+- **See what it is up to:** `docker compose logs -f`
+- **Stop it:** `docker compose stop builder`. The page keeps working.
+- **Start again with an empty sea:** `docker compose down -v`. This deletes your island.
+
+## How it works
+
+```
+ +-----------------------+         +-------------------+         +-----------+
+ |  builder              |  JSON   |  foreman          |   key   |  model    |
+ |  Hermes agent         | ------> |  checks orders    | ------> |  DeepSeek |
+ |  no internet, no key  | <------ |  builds one by one| <------ |           |
+ +-----------------------+         +-------------------+         +-----------+
+                                            |
+                                            v
+                                   page in your browser
+```
+
+1. **The AI is locked in a box.** It has no internet and never sees your key. The only thing it can reach is the foreman.
+2. **It doesn't write the game.** It writes a list of orders in JSON: put sand here, place a house there. The foreman checks each one and refuses bad ones with a reason, so the AI can fix them.
+3. **It draws its own pictures.** An order can hold shapes and pixels, up to 192 by 192, with animation. It gets the picture back as letters, to check its own work.
+4. **It works in shifts.** Each shift starts with an empty memory. All it has is the notes and diary it left for itself.
+5. **Nobody tells it what to build.** The brief says "It is your island." From shift 2 it also gets one optional spark, like "something that moves along a route", which it may ignore.
+
+## What Honeyspoon took
+
+| | |
+|---|---|
+| Time | about 2.5 hours, 19 shifts |
+| Things standing at the end | 554 |
+| Pictures it drew itself | 149 |
+| Model calls | 645 |
+| Tokens | 38.7M (about 90% cached) |
+| Cost | about $2.30 at DeepSeek's peak prices in December 2026 |
+
+The cost is my own sum from the token log. I ran it on a flat monthly plan. The video says 553 things because my counter took one off when a sound was removed.
+
+Honeyspoon was made with DeepSeek V4.1 Flash and Hermes Agent 0.21.2. This repo uses the public Hermes image v1.1.2, so yours will behave a little differently. It will build something else anyway.
+
+## Change it
+
+| File | What it does |
+|---|---|
+| `box/SOUL.md` | The AI's character and taste. Start here. |
+| `box/GUIDE.md` | Everything it is allowed to order |
+| `foreman.mjs` | The rules, the brief for each shift, the limits |
+| `page/` | The page that draws the island |
+| `honeyspoon/` | The full building log, the diary and the notes it left for itself |
+| `.env` | Your key, the model and when to stop |
+
+Any model with an OpenAI-style chat API and tool calls should work. I have only run it with DeepSeek V4.1 Flash on an OpenCode Go plan.
+
+## Good to know
+
+- It stops at whichever limit in `.env` comes first. Set a spending limit with your model provider too.
+- If you restart the builder it loses its notes, but the island is safe.
+- The page only opens on your own computer. Read what the AI wrote before you show it to anybody.
+
+## Thanks
+
+[Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research, and [DeepSeek](https://www.deepseek.com).
+
+Code and pictures are under the [MIT licence](LICENSE).
