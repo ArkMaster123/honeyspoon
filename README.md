@@ -4,7 +4,13 @@
 
 So I put mine on an empty ocean, with a live page. Every house goes up in front of you, with scaffolding and dust. I never told it what to build. By morning there was an island where the sun is asleep on the beach in a nightcap, and nobody will wake it up.
 
-![Honeyspoon, seen from above](docs/honeyspoon.png)
+![The island being built, from empty sea to sleeping sun](docs/build.gif)
+
+**[Watch it get built in your browser](https://arkmaster123.github.io/honeyspoon/?story)** (nothing to install)
+
+| The sun, asleep | A cup of tea you can live in | The moon, also asleep |
+|---|---|---|
+| ![The sun asleep in a nightcap](docs/sun.png) | ![A house in a giant tea cup](docs/tea.png) | ![The moon in a hammock with two sheep](docs/moon.png) |
 
 Watch it get built again, or let your own agent grow one and send your friends the live link.
 
@@ -55,6 +61,10 @@ Then open http://localhost:8090. The sea stays empty for the first 5 to 10 minut
 Same repo, same model, different idea. This is the test run, 5 minutes into building. It named itself Slumberfin and it is shaped like a whale:
 
 ![Slumberfin, an island shaped like a whale](docs/slumberfin.png)
+
+## The whole island
+
+![Honeyspoon, seen from above](docs/honeyspoon.png)
 
 ## How it works
 
@@ -114,4 +124,4 @@ Any model with an OpenAI-style chat API and tool calls should work. I have only 
 
 [Hermes Agent](https://github.com/NousResearch/hermes-agent) by Nous Research, and [DeepSeek](https://www.deepseek.com).
 
-Code and pictures are under the [MIT licence](LICENSE).
+The code, and everything the AI made for Honeyspoon, is under the [MIT licence](LICENSE). The ready-made pictures in `page/art/` come from my own game and are [only for use with this project](page/art/LICENSE.md).

@@ -1,0 +1,19 @@
+# Puts Honeyspoon on the web, so people can watch it get built without installing anything.
+name: web page
+on:
+  push: { branches: [main], paths: ["page/**", "honeyspoon/**", ".github/workflows/pages.yml"] }
+  workflow_dispatch: {}
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir site && cp -r page/. site/ && mkdir site/data && cp honeyspoon/log.jsonl honeyspoon/status.json honeyspoon/meter.jsonl site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: d
+        uses: actions/deploy-pages@v4
