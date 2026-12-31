@@ -68,16 +68,7 @@ Same repo, same model, different idea. This is the test run, 5 minutes into buil
 
 ## How it works
 
-```
- +-----------------------+         +-------------------+         +-----------+
- |  builder              |  JSON   |  foreman          |   key   |  model    |
- |  Hermes agent         | ------> |  checks orders    | ------> |  DeepSeek |
- |  no internet, no key  | <------ |  builds one by one| <------ |           |
- +-----------------------+         +-------------------+         +-----------+
-                                            |
-                                            v
-                                   page in your browser
-```
+![How it works: the AI sends JSON orders, the foreman checks and logs them, your browser draws them](docs/how-it-works.gif)
 
 1. **The AI is locked in a box.** It has no internet and never sees your key. The only thing it can reach is the foreman.
 2. **It doesn't write the game.** It writes a list of orders in JSON: put sand here, place a house there. The foreman checks each one and refuses bad ones with a reason, so the AI can fix them.
