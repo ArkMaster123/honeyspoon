@@ -218,6 +218,7 @@ setInterval(() => { // the pace of the show
 }, 60);
 log = await more(); const upto = +(ask.get("upto") || 0); jump(upto || log.at(-1)?.n || 0); if (ask.has("clean")) document.body.classList.add("clean");
 whole(); if (ask.has("x")) { cam.tx = +ask.get("x"); cam.ty = +ask.get("y"); cam.tz = +(ask.get("z") || 2); follow = false; hold = 1e12; } Object.assign(cam, { x: cam.tx, y: cam.ty, z: cam.tz }); marks(); requestAnimationFrame(frame); if (!upto && !ask.has("film")) poll();
+if (ask.has("story")) $("replay").click(); // ?story starts with an empty sea and plays it all
 // The film: ?film=60 plays the whole story in 60 seconds, with the clock and the tokens. film.mjs records it.
 if (ask.has("film")) {
   const D = +ask.get("film") || 60, meter = await fetch("data/meter.jsonl", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(x => x.split("\n").filter(Boolean).map(l => JSON.parse(l))), all = [...log], big = o => o.do === "place" && s.sprites.has(o.sprite) && size(o) >= 100;

@@ -31,6 +31,17 @@ services:
     cpus: 1.5
     pids_limit: 200
     restart: unless-stopped
+  # Only runs when you ask for it with ./share.sh. Shows the page, and nothing else, on a public address.
+  share:
+    image: cloudflare/cloudflared:latest
+    profiles: [share]
+    command: tunnel --no-autoupdate --url http://foreman:8090
+    networks: [door]
+    depends_on: [foreman]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
 networks:
   room: { internal: true }
   door: {}

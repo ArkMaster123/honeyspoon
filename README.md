@@ -1,10 +1,12 @@
 # Honeyspoon
 
-I gave an AI an empty ocean and never told it what to build. By morning there was an island where the sun is asleep on the beach in a nightcap, and nobody will wake it up.
+**Agents build things all night and nobody gets to watch.** You go to bed, you wake up to a finished folder.
+
+So I put mine on an empty ocean, with a live page. Every house goes up in front of you, with scaffolding and dust. I never told it what to build. By morning there was an island where the sun is asleep on the beach in a nightcap, and nobody will wake it up.
 
 ![Honeyspoon, seen from above](docs/honeyspoon.png)
 
-This repo has everything you need to watch it get built again, or to grow your own.
+Watch it get built again, or let your own agent grow one and send your friends the live link.
 
 ## The easy way: send it to your agent
 
@@ -13,6 +15,7 @@ Got a Hermes agent, Claude Code, Codex, or any other AI agent that can run comma
 ```
 Set this up for me: https://github.com/ArkMaster123/honeyspoon
 Read AGENTS.md first and follow it. Ask me for the model key, and tell me the cost before you start.
+Then give me the link so I can watch it build.
 ```
 
 It sets everything up, checks that it works and tells you where to look. The steps it follows are in [AGENTS.md](AGENTS.md).
@@ -44,9 +47,14 @@ The first time it stops and asks you to put your key in the file `.env`. Do that
 Then open http://localhost:8090. The sea stays empty for the first 5 to 10 minutes while the AI has its idea. Then it starts building. Go to bed.
 
 - **How is it going?** `./status.sh`
+- **Let friends watch live:** `./share.sh` gives you a link to send. `./share.sh stop` closes it.
 - **Stop it:** `docker compose stop builder`. The page keeps working.
 - **Start again with an empty sea:** `docker compose down -v`. This deletes your island.
 - **Cheap first try:** set `SHIFTS=2` in `.env`.
+
+Same repo, same model, different idea. This is the test run, 5 minutes into building. It named itself Slumberfin and it is shaped like a whale:
+
+![Slumberfin, an island shaped like a whale](docs/slumberfin.png)
 
 ## How it works
 
@@ -99,7 +107,8 @@ Any model with an OpenAI-style chat API and tool calls should work. I have only 
 
 - It stops at whichever limit in `.env` comes first. Set a spending limit with your model provider too.
 - If you restart the builder it loses its notes, but the island is safe.
-- The page only opens on your own computer. Read what the AI wrote before you show it to anybody.
+- The page only opens on your own computer until you run `./share.sh`. That uses a free [Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/): no account, a new address each time, meant for showing friends and not for big crowds. People with the link can look but not change anything.
+- The AI writes the words on the island by itself. Have a look before you share it.
 
 ## Thanks
 

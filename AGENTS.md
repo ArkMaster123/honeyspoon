@@ -34,13 +34,15 @@ Wait 10 minutes, then run `./status.sh`. Good: `model calls` is above 0, and `th
 
 ## 6. Show them
 - **Same computer:** http://localhost:8090
-- **A server:** the page is only open on the server itself, on purpose. Give them this to run on their own computer, then the same address works:
+- **A server, or their phone, or friends:** ask if a public link is fine. Anybody with the link can watch, nobody can change anything. If yes, run `./share.sh` and send them the address after `LIVE:`. Close it with `./share.sh stop`.
+- **A server, but no public link:** give them this to run on their own computer, then http://localhost:8090 works there:
   ```bash
   ssh -N -L 8090:localhost:8090 USER@SERVER
   ```
-  Put it on the open internet only if they ask for that.
 
-Then tell them, in your own words: it is running, it stops by itself, how to stop it early (`docker compose stop builder`), and that the best way to see it is in the morning with **Play from the start**.
+**Watching it is the whole point**, so do not finish without giving them a way to look.
+
+Then tell them, in your own words: it is running, it stops by itself, how to stop it early (`docker compose stop builder`), and that in the morning **Play from the start** shows the whole night again.
 
 ## 7. In the morning
 Run `./status.sh`. Tell them the island's name, how many things it has, and the strangest thing in the diary.

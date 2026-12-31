@@ -19,7 +19,8 @@ let plan = null; const MONTH = +(env.MONTH || 87);
 async function meter() { try { const r = await fetch(env.USAGE_URL, { headers: { authorization: `Bearer ${env.MODEL_KEY}`, "user-agent": env.AGENT || "honeyspoon" }, signal: AbortSignal.timeout(15e3) }); if (!r.ok) throw Error(r.status); plan = (await r.json()).usage; mem.planFirst ??= plan.monthly.percent; mem.planNow = [plan.rolling.percent, plan.weekly.percent, plan.monthly.percent]; } catch (e) { note("meter: " + e.message); } }
 if (env.USAGE_URL) { await meter(); setInterval(meter, 12e4); }
 const rest = () => plan && (plan.rolling.percent >= 88 || plan.weekly.percent >= 80);
-const over = () => plan && plan.monthly.percent >= MONTH ? "enough of the plan used" : existsSync(`${KEEP}/STOP`) ? "stopped by hand" : mem.shift >= LIMIT.shifts ? "all shifts done" : Date.now() - mem.started > LIMIT.hours * 36e5 ? "the night is over" : mem.tokens > LIMIT.tokens || mem.calls > LIMIT.calls ? "thinking budget used" : "";
+// Money and time come first: they stop the AI even in the middle of a shift. "all shifts done" lets the last shift finish.
+const over = () => plan && plan.monthly.percent >= MONTH ? "enough of the plan used" : existsSync(`${KEEP}/STOP`) ? "stopped by hand" : mem.tokens >= LIMIT.tokens || mem.calls >= LIMIT.calls ? "thinking budget used" : Date.now() - mem.started > LIMIT.hours * 36e5 ? "the night is over" : mem.shift >= LIMIT.shifts ? "all shifts done" : "";
 
 // ---- the crew: one job after another; small ones overlap a little on the page
 function crew() {
