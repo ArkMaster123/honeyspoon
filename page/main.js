@@ -129,7 +129,7 @@ const size = o => o.do === "ground" ? (b => Math.max(b[2] - b[0], b[3] - b[1]))(
 const crewNames = ["mara", "idris", "noor", "wren", "tomas", "ife", "dev", "zuri"];
 function begin(e, quick = 1) {
   const o = e.o, now = performance.now(), ms = e.dur * 1000 / quick; built = e.n; if (o.do === "sprite") art.delete(o.id);
-  if (["sprite", "material", "sky", "name", "diary", "sound", "change"].includes(o.do)) { apply(s, o); if (o.do === "name") title(); if (o.do === "diary") { say(o.text, 14000); book(e); } if (o.do === "material") { tone(); } if (o.sprite || o.do === "change") mood.delete(o.id); return; }
+  if (["sprite", "material", "sky", "name", "diary", "sound", "change"].includes(o.do)) { apply(s, o); if (o.do === "name") title(); if (o.do === "diary") { if (!old) say(o.text, 14000); book(e); } if (o.do === "material") { tone(); } if (o.sprite || o.do === "change") mood.delete(o.id); return; }
   if (follow) aim(o);
   if (o.do === "remove") { const t = s.things.get(o.id); if (t) { for (let i = 0; i < 24; i++) puff("dust", t.x + (Math.random() - .5) * 40, t.y - Math.random() * 30); snd.crew("thud", loud(t.x, t.y)); } apply(s, o); return; }
   const j = { o, t0: now, ms, next: now, men: [0, 1, 2].slice(0, size(o) > 90 ? 3 : 2).map(i => crewNames[(e.n * 3 + i) % 8]), small: o.do === "place" && size(o) < 30 };
