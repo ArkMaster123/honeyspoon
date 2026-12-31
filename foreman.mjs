@@ -27,7 +27,7 @@ function crew() {
   appendFileSync(LOG, JSON.stringify({ n: ++n, at: Date.now(), dur, o }) + "\n"); busy = Date.now() + dur * 650; keep();
 }
 setInterval(crew, 200);
-setInterval(() => { writeFileSync(`${DATA}/status.tmp`, JSON.stringify({ now: Date.now(), n, queue: queue.length, thinking: thinking && Date.now() - thinking < 9e5 ? thinking : 0, shift: mem.shift, over: over() })); renameSync(`${DATA}/status.tmp`, `${DATA}/status.json`); }, 3000);
+setInterval(() => { writeFileSync(`${DATA}/status.tmp`, JSON.stringify({ now: Date.now(), n, queue: queue.length, thinking: thinking && Date.now() - thinking < 9e5 ? thinking : 0, shift: mem.shift, over: thinking && over() === "all shifts done" || queue.length ? "" : over() })); renameSync(`${DATA}/status.tmp`, `${DATA}/status.json`); }, 3000);
 
 // ---- what Hermes can look at
 const seen = () => [...s.things.values()].map(t => ({ ...t, says: t.says?.length }));

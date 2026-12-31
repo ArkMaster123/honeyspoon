@@ -6,7 +6,18 @@ I gave an AI an empty ocean and never told it what to build. By morning there wa
 
 This repo has everything you need to watch it get built again, or to grow your own.
 
-## Watch Honeyspoon (1 minute, free)
+## The easy way: send it to your agent
+
+Got a Hermes agent, Claude Code, Codex, or any other AI agent that can run commands on your computer or server? Send it this:
+
+```
+Set this up for me: https://github.com/ArkMaster123/honeyspoon
+Read AGENTS.md first and follow it. Ask me for the model key, and tell me the cost before you start.
+```
+
+It sets everything up, checks that it works and tells you where to look. The steps it follows are in [AGENTS.md](AGENTS.md).
+
+## Just watch Honeyspoon (1 minute, free)
 
 You need [Node 20+](https://nodejs.org). No key, no Docker.
 
@@ -18,20 +29,24 @@ node serve.mjs
 
 Open http://localhost:8090 and press **Play from the start**. Tap the things on the island, they talk.
 
-## Grow your own
+## Grow your own by hand
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/) and a model key.
+You need [Docker](https://docs.docker.com/get-started/get-docker/) and a [DeepSeek key](https://platform.deepseek.com/api_keys). On Windows, run this inside WSL.
 
 ```bash
-cp .env.example .env      # put your key in here
-docker compose up -d
+git clone https://github.com/ArkMaster123/honeyspoon
+cd honeyspoon
+./start.sh
 ```
 
-Open http://localhost:8090. The sea is empty at first. The AI reads its guide, has an idea, and starts building. Go to bed.
+The first time it stops and asks you to put your key in the file `.env`. Do that and run it again. If anything is missing, it tells you what.
 
-- **See what it is up to:** `docker compose logs -f`
+Then open http://localhost:8090. The sea stays empty for the first 5 to 10 minutes while the AI has its idea. Then it starts building. Go to bed.
+
+- **How is it going?** `./status.sh`
 - **Stop it:** `docker compose stop builder`. The page keeps working.
 - **Start again with an empty sea:** `docker compose down -v`. This deletes your island.
+- **Cheap first try:** set `SHIFTS=2` in `.env`.
 
 ## How it works
 
